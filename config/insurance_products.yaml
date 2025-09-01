@@ -1,0 +1,259 @@
+# SPDX-License-Identifier: EUPL-1.2
+# Copyright © 2025 GROWTH Consortium
+
+# Insurance Products Configuration for SRBM
+# Declarative rule DSL for eligibility and coverage modifiers
+
+products:
+  # Basic Crop Insurance
+  - product_id: "crop-insurance-basic-2025"
+    name: "Basic Crop Insurance"
+    description: "Standard crop insurance covering weather-related losses and natural disasters"
+    insurer: "AgriInsure EU"
+    product_type: "crop"
+    coverage_period: "annual"
+    eligibility:
+      - condition: "farm_data.get('size_ha', 0) >= 2.0"
+        description: "Minimum farm size 2 hectares"
+        priority: 1
+        coverage_type: "basic"
+      - condition: "risk_scores.get('environmental', 0) <= 0.8"
+        description: "Environmental risk must be manageable"
+        priority: 2
+        coverage_type: "basic"
+      - condition: "farm_data.get('crop_type', '') in ['wheat', 'corn', 'soybeans', 'olive']"
+        description: "Supported crop types"
+        priority: 3
+        coverage_type: "basic"
+    coverage_modifiers:
+      - condition: "risk_scores.get('environmental', 0) > 0.5"
+        type: "additive"
+        value: 0.2
+        description: "Bonus for high environmental risk (higher insurance need)"
+        max_value: 0.9
+      - condition: "farm_data.get('irrigation_available', False) == True"
+        type: "additive"
+        value: 0.1
+        description: "Bonus for irrigation availability"
+      - condition: "farm_data.get('soil_organic_matter', 0) < 2.0"
+        type: "additive"
+        value: 0.15
+        description: "Bonus for low soil organic matter (higher risk)"
+      - condition: "weather_data.get('drought_index', 0) > 0.6"
+        type: "additive"
+        value: 0.25
+        description: "Bonus for high drought risk"
+        max_value: 0.95
+    base_premium_rate: 0.04
+    min_premium: 150.0
+    max_coverage: 100000.0
+    currency: "EUR"
+    deductible_rate: 0.15
+    coverage_limits:
+      weather_damage: 0.8
+      pest_damage: 0.6
+      disease_damage: 0.7
+    explanations:
+      template: "Basic crop insurance from {{ insurer }} covering weather-related losses and natural disasters."
+
+  # Premium Livestock Insurance
+  - product_id: "livestock-insurance-premium-2025"
+    name: "Premium Livestock Insurance"
+    description: "Comprehensive livestock insurance with health coverage and mortality protection"
+    insurer: "FarmProtect Ltd"
+    product_type: "livestock"
+    coverage_period: "annual"
+    eligibility:
+      - condition: "farm_data.get('livestock_count', 0) >= 10"
+        description: "Minimum 10 livestock animals"
+        priority: 1
+        coverage_type: "premium"
+      - condition: "risk_scores.get('technical', 0) <= 0.7"
+        description: "Technical risk must be acceptable"
+        priority: 2
+        coverage_type: "premium"
+      - condition: "farm_data.get('livestock_type', '') in ['cattle', 'sheep', 'goats', 'pigs']"
+        description: "Supported livestock types"
+        priority: 3
+        coverage_type: "premium"
+    coverage_modifiers:
+      - condition: "risk_scores.get('technical', 0) < 0.3"
+        type: "additive"
+        value: 0.3
+        description: "Bonus for low technical risk"
+      - condition: "farm_data.get('veterinary_services', False) == True"
+        type: "additive"
+        value: 0.15
+        description: "Bonus for veterinary services availability"
+      - condition: "farm_data.get('biosecurity_measures', False) == True"
+        type: "additive"
+        value: 0.1
+        description: "Bonus for biosecurity measures"
+      - condition: "risk_scores.get('environmental', 0) > 0.6"
+        type: "additive"
+        value: 0.2
+        description: "Bonus for high environmental risk"
+    base_premium_rate: 0.06
+    min_premium: 200.0
+    max_coverage: 150000.0
+    currency: "EUR"
+    deductible_rate: 0.1
+    coverage_limits:
+      mortality: 0.9
+      disease: 0.8
+      theft: 0.7
+      accident: 0.8
+    explanations:
+      template: "Premium livestock insurance from {{ insurer }} with comprehensive health coverage and mortality protection."
+
+  # Technology Equipment Insurance
+  - product_id: "equipment-insurance-tech-2025"
+    name: "Technology Equipment Insurance"
+    description: "Specialized insurance for agricultural technology and precision farming equipment"
+    insurer: "TechAgri Insurance"
+    product_type: "equipment"
+    coverage_period: "annual"
+    eligibility:
+      - condition: "farm_data.get('equipment_value', 0) >= 5000"
+        description: "Minimum equipment value 5000 EUR"
+        priority: 1
+        coverage_type: "technology"
+      - condition: "risk_scores.get('technical', 0) <= 0.6"
+        description: "Technical risk must be low"
+        priority: 2
+        coverage_type: "technology"
+      - condition: "farm_data.get('equipment_type', '') in ['tractor', 'harvester', 'irrigation', 'sensors']"
+        description: "Supported equipment types"
+        priority: 3
+        coverage_type: "technology"
+    coverage_modifiers:
+      - condition: "risk_scores.get('technical', 0) < 0.2"
+        type: "additive"
+        value: 0.4
+        description: "High bonus for very low technical risk"
+      - condition: "farm_data.get('maintenance_contract', False) == True"
+        type: "additive"
+        value: 0.2
+        description: "Bonus for maintenance contracts"
+      - condition: "farm_data.get('gps_guidance', False) == True"
+        type: "additive"
+        value: 0.15
+        description: "Bonus for GPS guidance systems"
+      - condition: "farm_data.get('equipment_age', 0) < 5"
+        type: "additive"
+        value: 0.1
+        description: "Bonus for newer equipment"
+    base_premium_rate: 0.08
+    min_premium: 300.0
+    max_coverage: 200000.0
+    currency: "EUR"
+    deductible_rate: 0.05
+    coverage_limits:
+      mechanical_breakdown: 0.9
+      theft: 0.8
+      damage: 0.85
+      cyber_risk: 0.7
+    explanations:
+      template: "Technology equipment insurance from {{ insurer }} covering advanced agricultural technology and precision farming equipment."
+
+  # Climate Resilience Insurance
+  - product_id: "climate-resilience-insurance-2025"
+    name: "Climate Resilience Insurance"
+    description: "Specialized insurance for climate change adaptation and resilience measures"
+    insurer: "ClimateGuard Insurance"
+    product_type: "climate"
+    coverage_period: "annual"
+    eligibility:
+      - condition: "risk_scores.get('environmental', 0) >= 0.4"
+        description: "Environmental risk must be significant"
+        priority: 1
+        coverage_type: "climate"
+      - condition: "farm_data.get('climate_adaptation_plan', False) == True"
+        description: "Must have climate adaptation plan"
+        priority: 2
+        coverage_type: "climate"
+      - condition: "weather_data.get('extreme_events_frequency', 0) > 2"
+        description: "High frequency of extreme weather events"
+        priority: 3
+        coverage_type: "climate"
+    coverage_modifiers:
+      - condition: "risk_scores.get('environmental', 0) > 0.7"
+        type: "additive"
+        value: 0.35
+        description: "High bonus for very high environmental risk"
+        max_value: 0.95
+      - condition: "farm_data.get('renewable_energy', False) == True"
+        type: "additive"
+        value: 0.2
+        description: "Bonus for renewable energy adoption"
+      - condition: "farm_data.get('water_management', False) == True"
+        type: "additive"
+        value: 0.15
+        description: "Bonus for water management systems"
+      - condition: "weather_data.get('temperature_trend', 0) > 0.02"
+        type: "additive"
+        value: 0.25
+        description: "Bonus for high temperature increase trend"
+    base_premium_rate: 0.07
+    min_premium: 250.0
+    max_coverage: 120000.0
+    currency: "EUR"
+    deductible_rate: 0.12
+    coverage_limits:
+      drought_damage: 0.9
+      flood_damage: 0.85
+      heat_stress: 0.8
+      adaptation_measures: 0.7
+    explanations:
+      template: "Climate resilience insurance from {{ insurer }} covering climate change adaptation and extreme weather events."
+
+  # Small Farm Comprehensive Insurance
+  - product_id: "small-farm-comprehensive-2025"
+    name: "Small Farm Comprehensive Insurance"
+    description: "Comprehensive insurance package for small farms covering multiple risks"
+    insurer: "SmallFarm Insurance"
+    product_type: "comprehensive"
+    coverage_period: "annual"
+    eligibility:
+      - condition: "farm_data.get('size_ha', 0) <= 20"
+        description: "Maximum farm size 20 hectares"
+        priority: 1
+        coverage_type: "comprehensive"
+      - condition: "farm_data.get('annual_revenue', 0) <= 50000"
+        description: "Maximum annual revenue 50000 EUR"
+        priority: 2
+        coverage_type: "comprehensive"
+      - condition: "risk_scores.get('economic', 0) >= 0.3"
+        description: "Economic risk must be present"
+        priority: 3
+        coverage_type: "comprehensive"
+    coverage_modifiers:
+      - condition: "farm_data.get('organic_certification', False) == True"
+        type: "additive"
+        value: 0.25
+        description: "Bonus for organic certification"
+      - condition: "farm_data.get('direct_marketing', False) == True"
+        type: "additive"
+        value: 0.15
+        description: "Bonus for direct marketing"
+      - condition: "risk_scores.get('social', 0) < 0.4"
+        type: "additive"
+        value: 0.1
+        description: "Bonus for low social risk"
+      - condition: "farm_data.get('family_owned', False) == True"
+        type: "additive"
+        value: 0.1
+        description: "Bonus for family-owned farms"
+    base_premium_rate: 0.05
+    min_premium: 120.0
+    max_coverage: 80000.0
+    currency: "EUR"
+    deductible_rate: 0.18
+    coverage_limits:
+      crop_loss: 0.8
+      livestock_loss: 0.8
+      equipment_damage: 0.7
+      liability: 0.6
+      business_interruption: 0.5
+    explanations:
+      template: "Comprehensive insurance package from {{ insurer }} designed specifically for small farms."

@@ -1,0 +1,192 @@
+# SPDX-License-Identifier: EUPL-1.2
+# Copyright © 2025 GROWTH Consortium
+
+# Subsidy Schemes Configuration for SRBM
+# This file defines available subsidy schemes with eligibility rules,
+# ranking criteria, deadlines, and explanation templates.
+
+schemes:
+  # CAP Eco-Scheme: Soil Health Improvement
+  - version: "1"
+    scheme_id: "cap-eco-scheme-soil-health-2025"
+    name: "CAP Eco-Scheme: Soil Health Improvement"
+    description: "EU CAP eco-scheme for soil health improvement and sustainable farming practices"
+    subsidy_type: "cap_eco_scheme"
+    eligibility:
+      - rule: "soil_organic_matter < 2.0"
+        description: "Soil organic matter must be below 2.0%"
+        priority: 1
+      - rule: "farm_size_ha >= 2"
+        description: "Farm size must be at least 2 hectares"
+        priority: 2
+      - rule: "slope_deg <= 15"
+        description: "Slope must be 15 degrees or less"
+        priority: 3
+    ranking:
+      base_score: 0.4
+      modifiers:
+        - when: "risk.environmental.soil_degradation >= 0.5"
+          add: 0.3
+          description: "Bonus for high soil degradation risk"
+        - when: "willingness_to_adopt_practices == True"
+          add: 0.2
+          description: "Bonus for willingness to adopt new practices"
+        - when: "previous_subsidies == []"
+          add: 0.1
+          description: "Bonus for first-time applicants"
+    deadlines:
+      application_open: "2025-10-01"
+      application_close: "2026-01-15"
+    explanation:
+      template: "Eligible eco-scheme: soil health improvement (deadline {{ deadlines.application_close }})."
+    max_amount: 5000.0
+    currency: "EUR"
+    region: "EU"
+
+  # National Climate Adaptation Grant
+  - version: "1"
+    scheme_id: "national-climate-adaptation-2025"
+    name: "National Climate Adaptation Grant"
+    description: "National grant for climate adaptation measures and drought resilience"
+    subsidy_type: "national_grant"
+    eligibility:
+      - rule: "drought_index > 0.6"
+        description: "Drought index must be above 0.6"
+        priority: 1
+      - rule: "farm_size_ha >= 5"
+        description: "Farm size must be at least 5 hectares"
+        priority: 2
+      - rule: "risk.environmental >= 0.4"
+        description: "Environmental risk must be at least 0.4"
+        priority: 3
+    ranking:
+      base_score: 0.5
+      modifiers:
+        - when: "drought_index > 0.8"
+          add: 0.3
+          description: "Bonus for very high drought risk"
+        - when: "has_irrigation_system == False"
+          add: 0.2
+          description: "Bonus for farms without irrigation"
+        - when: "crop_type in ['olive', 'vineyard', 'citrus']"
+          add: 0.1
+          description: "Bonus for perennial crops"
+    deadlines:
+      application_open: "2025-03-01"
+      application_close: "2025-06-30"
+    explanation:
+      template: "Eligible for climate adaptation grant (deadline {{ deadlines.application_close }})."
+    max_amount: 10000.0
+    currency: "EUR"
+    region: "National"
+
+  # Regional Water Management Support
+  - version: "1"
+    scheme_id: "regional-water-management-2025"
+    name: "Regional Water Management Support"
+    description: "Regional support for water management and irrigation improvements"
+    subsidy_type: "regional_support"
+    eligibility:
+      - rule: "region == 'Mediterranean'"
+        description: "Must be in Mediterranean region"
+        priority: 1
+      - rule: "farm_size_ha >= 3"
+        description: "Farm size must be at least 3 hectares"
+        priority: 2
+      - rule: "slope_deg <= 20"
+        description: "Slope must be 20 degrees or less"
+        priority: 3
+    ranking:
+      base_score: 0.3
+      modifiers:
+        - when: "has_irrigation_system == False"
+          add: 0.4
+          description: "High bonus for farms without irrigation"
+        - when: "drought_index > 0.7"
+          add: 0.2
+          description: "Bonus for high drought risk"
+        - when: "crop_type == 'olive'"
+          add: 0.1
+          description: "Bonus for olive cultivation"
+    deadlines:
+      application_open: "2025-02-01"
+      application_close: "2025-05-31"
+    explanation:
+      template: "Eligible for regional water management support (deadline {{ deadlines.application_close }})."
+    max_amount: 7500.0
+    currency: "EUR"
+    region: "Mediterranean"
+
+  # Small Farm Innovation Grant
+  - version: "1"
+    scheme_id: "small-farm-innovation-2025"
+    name: "Small Farm Innovation Grant"
+    description: "Support for small farms implementing innovative practices"
+    subsidy_type: "national_grant"
+    eligibility:
+      - rule: "farm_size_ha < 10"
+        description: "Farm size must be less than 10 hectares"
+        priority: 1
+      - rule: "farmer_experience_years >= 5"
+        description: "Farmer must have at least 5 years of experience"
+        priority: 2
+      - rule: "willingness_to_adopt_practices == True"
+        description: "Must be willing to adopt new practices"
+        priority: 3
+    ranking:
+      base_score: 0.6
+      modifiers:
+        - when: "farm_size_ha < 5"
+          add: 0.2
+          description: "Bonus for very small farms"
+        - when: "previous_subsidies == []"
+          add: 0.3
+          description: "High bonus for first-time applicants"
+        - when: "risk.economic >= 0.5"
+          add: 0.1
+          description: "Bonus for high economic risk"
+    deadlines:
+      application_open: "2025-04-01"
+      application_close: "2025-07-31"
+    explanation:
+      template: "Eligible for small farm innovation grant (deadline {{ deadlines.application_close }})."
+    max_amount: 3000.0
+    currency: "EUR"
+    region: "National"
+
+  # Organic Conversion Support
+  - version: "1"
+    scheme_id: "organic-conversion-2025"
+    name: "Organic Conversion Support"
+    description: "Support for farms converting to organic farming methods"
+    subsidy_type: "cap_eco_scheme"
+    eligibility:
+      - rule: "organic_certification == False"
+        description: "Must not already be organic certified"
+        priority: 1
+      - rule: "farm_size_ha >= 1"
+        description: "Farm size must be at least 1 hectare"
+        priority: 2
+      - rule: "willingness_to_adopt_practices == True"
+        description: "Must be willing to adopt organic practices"
+        priority: 3
+    ranking:
+      base_score: 0.5
+      modifiers:
+        - when: "crop_type in ['olive', 'vineyard', 'citrus']"
+          add: 0.3
+          description: "Bonus for perennial crops"
+        - when: "soil_organic_matter < 1.5"
+          add: 0.2
+          description: "Bonus for low soil organic matter"
+        - when: "region == 'Mediterranean'"
+          add: 0.1
+          description: "Bonus for Mediterranean region"
+    deadlines:
+      application_open: "2025-01-01"
+      application_close: "2025-12-31"
+    explanation:
+      template: "Eligible for organic conversion support (deadline {{ deadlines.application_close }})."
+    max_amount: 8000.0
+    currency: "EUR"
+    region: "EU"

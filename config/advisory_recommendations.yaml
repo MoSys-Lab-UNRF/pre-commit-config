@@ -1,0 +1,335 @@
+# SPDX-License-Identifier: EUPL-1.2
+# Copyright © 2025 GROWTH Consortium
+
+# Advisory Recommendations Configuration for SRBM
+# Template-based recommendations for agricultural advisory services
+
+recommendations:
+  # Soil Health Improvement Program
+  - recommendation_id: "soil-health-improvement"
+    title: "Soil Health Improvement Program"
+    description: "Comprehensive soil health assessment and improvement recommendations for sustainable farming"
+    category: "soil"
+    priority: "high"
+    urgency: "normal"
+    estimated_impact: "high"
+    estimated_cost: 500.0
+    estimated_duration: "3-6 months"
+    requirements:
+      - "Soil testing and analysis"
+      - "Farm visit and field assessment"
+      - "Historical crop and soil data"
+      - "Current farming practices documentation"
+    benefits:
+      - "Improved crop yields and quality"
+      - "Better water retention and drainage"
+      - "Reduced soil erosion"
+      - "Enhanced soil biodiversity"
+      - "Long-term sustainability"
+    risks:
+      - "Initial investment required"
+      - "Time commitment for implementation"
+      - "Weather dependency for some practices"
+    template: "Soil health improvement program for {{ category }} management with {{ priority }} priority. Focus on sustainable practices and long-term soil fertility."
+    action_items:
+      - "📋 Complete comprehensive soil health assessment"
+      - "🌱 Develop customized soil improvement plan"
+      - "📊 Monitor soil health indicators regularly"
+      - "🤝 Contact local agricultural extension service"
+      - "📚 Attend soil health management workshops"
+    resources:
+      - "Soil testing kit and laboratory services"
+      - "Extension service contact information"
+      - "Best practices guide for soil health"
+      - "Soil health monitoring tools"
+    eligibility_conditions:
+      - "farm_data.get('size_ha', 0) >= 2.0"
+      - "risk_scores.get('environmental', 0) >= 0.3"
+      - "farm_data.get('soil_organic_matter', 0) < 3.0"
+
+  # Crop Production Optimization
+  - recommendation_id: "crop-optimization"
+    title: "Crop Production Optimization"
+    description: "Optimize crop production through improved management practices and precision agriculture"
+    category: "crop"
+    priority: "medium"
+    urgency: "normal"
+    estimated_impact: "medium"
+    estimated_cost: 300.0
+    estimated_duration: "2-4 months"
+    requirements:
+      - "Crop history and rotation data"
+      - "Yield data from previous seasons"
+      - "Field mapping and soil analysis"
+      - "Current irrigation and fertilization records"
+    benefits:
+      - "Increased crop yields and quality"
+      - "Better resource efficiency"
+      - "Improved pest and disease management"
+      - "Optimized input costs"
+    risks:
+      - "Weather dependency"
+      - "Market price fluctuations"
+      - "Implementation learning curve"
+    template: "Crop optimization advisory for {{ category }} management with {{ priority }} priority. Focus on precision agriculture and sustainable practices."
+    action_items:
+      - "🌾 Analyze crop performance data and trends"
+      - "💧 Optimize irrigation schedule and water use"
+      - "📈 Implement precision agriculture techniques"
+      - "🌿 Review crop rotation and planting strategies"
+      - "📊 Monitor crop health and growth indicators"
+    resources:
+      - "Yield monitoring tools and software"
+      - "Irrigation management guide"
+      - "Crop management software"
+      - "Precision agriculture equipment"
+    eligibility_conditions:
+      - "farm_data.get('crop_type', '') != ''"
+      - "risk_scores.get('technical', 0) >= 0.2"
+      - "farm_data.get('size_ha', 0) >= 1.0"
+
+  # Livestock Health and Management
+  - recommendation_id: "livestock-health-management"
+    title: "Livestock Health and Management"
+    description: "Comprehensive livestock health and management advisory for improved animal welfare and productivity"
+    category: "livestock"
+    priority: "high"
+    urgency: "urgent"
+    estimated_impact: "high"
+    estimated_cost: 800.0
+    estimated_duration: "4-6 months"
+    requirements:
+      - "Veterinary health records"
+      - "Herd inventory and breeding records"
+      - "Animal health history"
+      - "Current feeding and management practices"
+    benefits:
+      - "Improved animal health and welfare"
+      - "Reduced mortality and disease"
+      - "Better productivity and reproduction"
+      - "Enhanced biosecurity"
+    risks:
+      - "Disease outbreak potential"
+      - "Veterinary service costs"
+      - "Animal welfare compliance"
+    template: "Livestock health management advisory for {{ category }} with {{ urgency }} urgency. Focus on preventive care and optimal management practices."
+    action_items:
+      - "🐄 Schedule comprehensive veterinary health check"
+      - "🏥 Review and update vaccination program"
+      - "🛡️ Implement comprehensive biosecurity measures"
+      - "🍽️ Optimize animal nutrition and feeding program"
+      - "📊 Monitor animal health and performance indicators"
+    resources:
+      - "Veterinary service contact information"
+      - "Health monitoring tools and equipment"
+      - "Biosecurity implementation guide"
+      - "Animal nutrition guidelines"
+    eligibility_conditions:
+      - "farm_data.get('livestock_count', 0) >= 5"
+      - "risk_scores.get('technical', 0) >= 0.3"
+      - "farm_data.get('livestock_type', '') != ''"
+
+  # Climate Change Adaptation Strategy
+  - recommendation_id: "climate-adaptation"
+    title: "Climate Change Adaptation Strategy"
+    description: "Develop comprehensive climate change adaptation and resilience strategies for long-term sustainability"
+    category: "climate"
+    priority: "critical"
+    urgency: "critical"
+    estimated_impact: "high"
+    estimated_cost: 1200.0
+    estimated_duration: "6-12 months"
+    requirements:
+      - "Historical climate data and trends"
+      - "Risk assessment and vulnerability analysis"
+      - "Current adaptation measures documentation"
+      - "Future climate projections"
+    benefits:
+      - "Enhanced climate resilience"
+      - "Reduced climate-related risks"
+      - "Future-proofing of operations"
+      - "Improved sustainability"
+    risks:
+      - "Climate uncertainty and variability"
+      - "Implementation costs and complexity"
+      - "Long-term planning challenges"
+    template: "Climate adaptation strategy for {{ category }} management with {{ priority }} priority. Focus on resilience and long-term sustainability."
+    action_items:
+      - "🌡️ Assess climate risks and vulnerabilities"
+      - "🌿 Implement climate adaptation measures"
+      - "📊 Monitor climate indicators and trends"
+      - "💨 Assess renewable energy opportunities"
+      - "🌱 Develop climate-resilient farming practices"
+    resources:
+      - "Climate data tools and platforms"
+      - "Adaptation planning guide"
+      - "Risk assessment framework"
+      - "Climate monitoring equipment"
+    eligibility_conditions:
+      - "risk_scores.get('environmental', 0) >= 0.5"
+      - "weather_data.get('extreme_events_frequency', 0) >= 2"
+      - "farm_data.get('size_ha', 0) >= 5.0"
+
+  # Agricultural Business Development
+  - recommendation_id: "business-development"
+    title: "Agricultural Business Development"
+    description: "Strategic business development and market expansion advisory for improved profitability and growth"
+    category: "business"
+    priority: "medium"
+    urgency: "normal"
+    estimated_impact: "medium"
+    estimated_cost: 600.0
+    estimated_duration: "3-6 months"
+    requirements:
+      - "Financial records and statements"
+      - "Market analysis and competition data"
+      - "Business plan and objectives"
+      - "Current marketing and sales data"
+    benefits:
+      - "Increased revenue and profitability"
+      - "Market expansion opportunities"
+      - "Better financial management"
+      - "Enhanced business sustainability"
+    risks:
+      - "Market competition and volatility"
+      - "Economic uncertainty"
+      - "Implementation costs"
+    template: "Business development advisory for {{ category }} management with {{ priority }} priority. Focus on growth strategies and market opportunities."
+    action_items:
+      - "📊 Analyze financial performance and budgets"
+      - "📈 Develop business growth strategies"
+      - "🤝 Explore market opportunities and partnerships"
+      - "💰 Optimize pricing and cost management"
+      - "📱 Implement digital marketing strategies"
+    resources:
+      - "Business planning tools and templates"
+      - "Market research and analysis tools"
+      - "Financial analysis software"
+      - "Marketing and sales resources"
+    eligibility_conditions:
+      - "farm_data.get('annual_revenue', 0) >= 10000"
+      - "risk_scores.get('economic', 0) >= 0.3"
+      - "farm_data.get('size_ha', 0) >= 2.0"
+
+  # Water Management and Conservation
+  - recommendation_id: "water-management"
+    title: "Water Management and Conservation"
+    description: "Comprehensive water management and conservation strategies for sustainable water use"
+    category: "water"
+    priority: "high"
+    urgency: "urgent"
+    estimated_impact: "high"
+    estimated_cost: 700.0
+    estimated_duration: "4-8 months"
+    requirements:
+      - "Water usage data and patterns"
+      - "Irrigation system assessment"
+      - "Water source and quality analysis"
+      - "Current water management practices"
+    benefits:
+      - "Improved water efficiency"
+      - "Reduced water costs"
+      - "Enhanced drought resilience"
+      - "Better water quality management"
+    risks:
+      - "Water scarcity and restrictions"
+      - "Infrastructure investment needs"
+      - "Regulatory compliance requirements"
+    template: "Water management and conservation advisory for {{ category }} with {{ urgency }} urgency. Focus on efficient water use and conservation."
+    action_items:
+      - "💧 Assess current water usage and efficiency"
+      - "🌊 Implement water conservation measures"
+      - "📊 Monitor water quality and quantity"
+      - "🔧 Optimize irrigation systems and practices"
+      - "🌱 Implement drought-resistant practices"
+    resources:
+      - "Water monitoring equipment"
+      - "Irrigation optimization tools"
+      - "Water conservation guide"
+      - "Drought management resources"
+    eligibility_conditions:
+      - "farm_data.get('irrigation_available', False) == True"
+      - "risk_scores.get('environmental', 0) >= 0.4"
+      - "weather_data.get('drought_index', 0) >= 0.5"
+
+  # Integrated Pest Management
+  - recommendation_id: "integrated-pest-management"
+    title: "Integrated Pest Management (IPM)"
+    description: "Comprehensive integrated pest management strategies for sustainable pest control"
+    category: "pest"
+    priority: "medium"
+    urgency: "normal"
+    estimated_impact: "medium"
+    estimated_cost: 400.0
+    estimated_duration: "3-5 months"
+    requirements:
+      - "Pest and disease history"
+      - "Current pest control practices"
+      - "Crop and field monitoring data"
+      - "Environmental impact assessment"
+    benefits:
+      - "Reduced pesticide use and costs"
+      - "Improved pest control effectiveness"
+      - "Enhanced environmental sustainability"
+      - "Better crop health and yields"
+    risks:
+      - "Pest resistance development"
+      - "Implementation complexity"
+      - "Monitoring and management requirements"
+    template: "Integrated pest management advisory for {{ category }} control with {{ priority }} priority. Focus on sustainable and effective pest management."
+    action_items:
+      - "🐛 Implement comprehensive pest monitoring system"
+      - "🌿 Develop integrated pest management plan"
+      - "🔬 Use biological control methods"
+      - "📊 Monitor pest populations and damage"
+      - "🌱 Implement cultural control practices"
+    resources:
+      - "Pest monitoring tools and equipment"
+      - "Biological control resources"
+      - "IPM implementation guide"
+      - "Pest identification resources"
+    eligibility_conditions:
+      - "farm_data.get('crop_type', '') != ''"
+      - "risk_scores.get('environmental', 0) >= 0.3"
+      - "farm_data.get('size_ha', 0) >= 1.0"
+
+  # Renewable Energy Integration
+  - recommendation_id: "renewable-energy"
+    title: "Renewable Energy Integration"
+    description: "Assessment and implementation of renewable energy solutions for farm operations"
+    category: "energy"
+    priority: "medium"
+    urgency: "normal"
+    estimated_impact: "medium"
+    estimated_cost: 1500.0
+    estimated_duration: "6-12 months"
+    requirements:
+      - "Energy usage analysis"
+      - "Site assessment for renewable energy"
+      - "Financial feasibility study"
+      - "Regulatory compliance review"
+    benefits:
+      - "Reduced energy costs"
+      - "Environmental sustainability"
+      - "Energy independence"
+      - "Potential revenue from excess energy"
+    risks:
+      - "High initial investment"
+      - "Technology and maintenance requirements"
+      - "Regulatory and permitting challenges"
+    template: "Renewable energy integration advisory for {{ category }} solutions with {{ priority }} priority. Focus on sustainable energy alternatives."
+    action_items:
+      - "⚡ Assess current energy usage and costs"
+      - "🌞 Evaluate solar energy potential"
+      - "💨 Assess wind energy opportunities"
+      - "💰 Conduct financial feasibility analysis"
+      - "📋 Navigate regulatory and permitting requirements"
+    resources:
+      - "Energy assessment tools"
+      - "Renewable energy feasibility studies"
+      - "Financial analysis templates"
+      - "Regulatory compliance guide"
+    eligibility_conditions:
+      - "farm_data.get('annual_revenue', 0) >= 25000"
+      - "risk_scores.get('economic', 0) >= 0.4"
+      - "farm_data.get('size_ha', 0) >= 10.0"
